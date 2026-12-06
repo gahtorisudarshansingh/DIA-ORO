@@ -6,9 +6,36 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/DIA-ORO/',
     plugins: [
       react(),
       tailwindcss(),
+      // Rewrites root-relative "/images/...", "/assets/...", and "/src/assets/..."
+      // paths in code & HTML so they work inside the /DIA-ORO/ subfolder
+      {
+        name: 'fix-github-pages-asset-paths',
+        apply: 'build',
+        transform(code: string, id: string) {
+          if (
+            id.endsWith('.tsx') ||
+            id.endsWith('.ts') ||
+            id.endsWith('.jsx') ||
+            id.endsWith('.js') ||
+            id.endsWith('.css')
+          ) {
+            return code.replace(
+              /(['"`(])\/(images|assets|src\/assets)\//g,
+              '$1/DIA-ORO/$2/'
+            );
+          }
+        },
+        transformIndexHtml(html: string) {
+          return html.replace(
+            /(['"`])\/(images|assets|src\/assets)\//g,
+            '$1/DIA-ORO/$2/'
+          );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
