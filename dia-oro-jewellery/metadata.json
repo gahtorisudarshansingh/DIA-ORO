@@ -1,0 +1,8 @@
+{
+  "name": "Dia Oro Jewellery",
+  "description": "Dia Oro Jewellery in the Dubai Gold Souq since 2001. Handmade diamond necklace sets, solitaire and halo rings, earrings, pendants, bangles and tennis bracelets. Book a private viewing on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
